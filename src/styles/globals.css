@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core palette */
+  --color-void: #03020A;
+  --color-obsidian: #080714;
+  --color-nebula: #0D0B1E;
+  --color-galaxy: #12102A;
+
+  /* Electric accents */
+  --color-electric: #6C3BFF;
+  --color-plasma: #9D5CFF;
+  --color-neon: #00F5FF;
+  --color-aurora: #FF006E;
+
+  /* Chromatic metallic */
+  --color-chrome: #E8E8F0;
+  --color-silver: #A8A8C0;
+  --color-titanium: #606080;
+  --color-border: rgba(108, 59, 255, 0.15);
+
+  /* Gradients */
+  --grad-hero: radial-gradient(
+    ellipse 120% 80% at 60% 40%,
+    rgba(108, 59, 255, 0.18) 0%,
+    rgba(0, 245, 255, 0.06) 50%,
+    transparent 70%
+  );
+  --grad-card: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  --grad-chrome: linear-gradient(
+    135deg,
+    #E8E8F0 0%, #A8A8C0 30%,
+    #FFFFFF 50%, #A8A8C0 70%, #E8E8F0 100%
+  );
+  --grad-electric: linear-gradient(135deg, #6C3BFF 0%, #00F5FF 100%);
+  --grad-aurora: linear-gradient(135deg, #FF006E 0%, #6C3BFF 100%);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing scale */
+  --space-section: clamp(80px, 12vh, 160px);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Lenis handles scroll */
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-chrome);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(108, 59, 255, 0.3);
+    color: #fff;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-void);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-electric);
+    border-radius: 3px;
+  }
+
+  /* Focus */
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .text-gradient-chrome {
+    background: var(--grad-chrome);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-electric {
+    background: var(--grad-electric);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(8, 7, 20, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--color-border);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+  }
+
+  .glow-electric {
+    box-shadow:
+      0 0 20px rgba(108, 59, 255, 0.15),
+      0 0 60px rgba(108, 59, 255, 0.05);
+  }
+
+  .glow-neon {
+    box-shadow:
+      0 0 20px rgba(0, 245, 255, 0.15),
+      0 0 60px rgba(0, 245, 255, 0.05);
+  }
+
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(108, 59, 255, 0.08) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .section-padding {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+  }
+}
